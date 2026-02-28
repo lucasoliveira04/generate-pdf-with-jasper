@@ -5,13 +5,13 @@ import org.convertpdf.webconversorpdf.dto.FaturaGeradaPdfDto
 
 object FaturaLayoutAdapter {
 
-    fun adapt(dto: FaturaGeradaPdfDto): DadosLayout {
+    fun adapt(dto: FaturaGeradaPdfDto, layout: String): DadosLayout {
 
         val enderecoCliente = dto.enderecoCliente
         val enderecoEmpresa = dto.empresa.endereco
 
         return DadosLayout(
-
+            layout = layout,
             numeroFatura = dto.fatura.id,
 
             dataEmissao = dto.fatura.dataPrevisao,

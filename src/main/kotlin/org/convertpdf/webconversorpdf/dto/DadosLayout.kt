@@ -2,6 +2,8 @@ package org.convertpdf.webconversorpdf.dto
 
 data class DadosLayout(
 
+    val layout: String,
+
     // FATURA
     val numeroFatura: String,
     val dataVencimento: String,
