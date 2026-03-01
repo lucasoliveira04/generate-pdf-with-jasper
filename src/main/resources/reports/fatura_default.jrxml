@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport
+        xmlns="http://jasperreports.sourceforge.net/jasperreports"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+    http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+        name="fatura_default"
+        pageWidth="595"
+        pageHeight="842"
+        columnWidth="555"
+        leftMargin="20"
+        rightMargin="20"
+        topMargin="20"
+        bottomMargin="20">
+
+    <!-- ================= PARAMETERS ================= -->
+
+    <parameter name="nomeEmpresa" class="java.lang.String"/>
+    <parameter name="cnpjEmpresa" class="java.lang.String"/>
+    <parameter name="emailEmpresa" class="java.lang.String"/>
+
+    <parameter name="codigoLancamentoIntegracao" class="java.lang.String"/>
+    <parameter name="codigoCliente" class="java.lang.String"/>
+    <parameter name="dataVencimento" class="java.lang.String"/>
+    <parameter name="valor" class="java.lang.String"/>
+    <parameter name="codigoCategoria" class="java.lang.String"/>
+    <parameter name="dataPrevisao" class="java.lang.String"/>
+    <parameter name="idContaCorrente" class="java.lang.String"/>
+
+    <parameter name="descricao" class="java.lang.String"/>
+
+    <!-- ================= TITLE ================= -->
+
+    <title>
+        <band height="60">
+            <staticText>
+                <reportElement x="0" y="15" width="555" height="30"/>
+                <textElement textAlignment="Center">
+                    <font size="22" isBold="true"/>
+                </textElement>
+                <text><![CDATA[FATURA - LAYOUT PADRÃO]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <!-- ================= DETAIL ================= -->
+
+    <detail>
+        <band height="500">
+
+            <!-- Box Empresa -->
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="80"/>
+            </rectangle>
+
+            <textField>
+                <reportElement x="10" y="10" width="535" height="20"/>
+                <textFieldExpression><![CDATA["Empresa: " + $P{nomeEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="30" width="535" height="20"/>
+                <textFieldExpression><![CDATA["CNPJ: " + $P{cnpjEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="50" width="535" height="20"/>
+                <textFieldExpression><![CDATA["Email: " + $P{emailEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <!-- Box Dados da Fatura -->
+            <rectangle>
+                <reportElement x="0" y="100" width="555" height="180"/>
+            </rectangle>
+
+            <textField>
+                <reportElement x="10" y="110" width="535" height="20"/>
+                <textFieldExpression><![CDATA["Código Integração: " + $P{codigoLancamentoIntegracao}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="130" width="535" height="20"/>
+                <textFieldExpression><![CDATA["Código Cliente: " + $P{codigoCliente}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="150" width="535" height="20"/>
+                <textFieldExpression><![CDATA["Data Vencimento: " + $P{dataVencimento}]]></textFieldExpression>
+            </textField>
+
+            <textField pattern="R$ #,##0.00">
+                <reportElement x="10" y="170" width="535" height="20"/>
+                <textFieldExpression><![CDATA[$P{valor}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="190" width="535" height="20"/>
+                <textFieldExpression><![CDATA["Categoria: " + $P{codigoCategoria}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="210" width="535" height="20"/>
+                <textFieldExpression><![CDATA["Data Previsão: " + $P{dataPrevisao}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="230" width="535" height="20"/>
+                <textFieldExpression><![CDATA["Conta Corrente: " + $P{idContaCorrente}]]></textFieldExpression>
+            </textField>
+
+            <!-- Box Descrição -->
+            <rectangle>
+                <reportElement x="0" y="300" width="555" height="100"/>
+            </rectangle>
+
+            <textField isStretchWithOverflow="true">
+                <reportElement x="10" y="310" width="535" height="80"/>
+                <textFieldExpression><![CDATA["Descrição: " + $P{descricao}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>

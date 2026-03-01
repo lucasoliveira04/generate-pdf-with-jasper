@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport
+        xmlns="http://jasperreports.sourceforge.net/jasperreports"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+        http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+        name="fatura_client_a"
+        pageWidth="595"
+        pageHeight="842"
+        columnWidth="555"
+        leftMargin="20"
+        rightMargin="20"
+        topMargin="20"
+        bottomMargin="20">
+
+    <!-- ================== STYLES ================== -->
+
+    <style name="TitleStyle" fontSize="22" isBold="true" hTextAlign="Center"/>
+    <style name="LabelStyle" fontSize="12" isBold="true"/>
+    <style name="ValueStyle" fontSize="12"/>
+    <style name="SectionHeader" fontSize="14" isBold="true" forecolor="#2C3E50"/>
+
+    <!-- ================== PARAMETERS ================== -->
+
+    <parameter name="nomeEmpresa" class="java.lang.String"/>
+    <parameter name="cnpjEmpresa" class="java.lang.String"/>
+    <parameter name="emailEmpresa" class="java.lang.String"/>
+
+    <parameter name="codigoLancamentoIntegracao" class="java.lang.String"/>
+    <parameter name="codigoCliente" class="java.lang.Long"/>
+    <parameter name="dataVencimento" class="java.lang.String"/>
+    <parameter name="valor" class="java.lang.Double"/>
+    <parameter name="codigoCategoria" class="java.lang.String"/>
+    <parameter name="dataPrevisao" class="java.lang.String"/>
+    <parameter name="idContaCorrente" class="java.lang.Long"/>
+    <parameter name="descricao" class="java.lang.String"/>
+
+    <!-- ================== TITLE ================== -->
+
+    <title>
+        <band height="80">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="80" backcolor="#2C3E50" mode="Opaque"/>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="0" y="25" width="555" height="30" style="TitleStyle"/>
+                <text><![CDATA[FATURA]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <!-- ================== DETAIL ================== -->
+
+    <detail>
+        <band height="520">
+
+            <!-- DADOS DA EMPRESA -->
+            <staticText>
+                <reportElement x="0" y="10" width="555" height="20" style="SectionHeader"/>
+                <textElement/>
+                <text><![CDATA[DADOS DA EMPRESA]]></text>
+            </staticText>
+
+            <rectangle>
+                <reportElement x="0" y="35" width="555" height="70" forecolor="#BDC3C7"/>
+            </rectangle>
+
+            <textField>
+                <reportElement x="10" y="45" width="535" height="18"/>
+                <textFieldExpression><![CDATA["Empresa: " + $P{nomeEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="63" width="535" height="18"/>
+                <textFieldExpression><![CDATA["CNPJ: " + $P{cnpjEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="81" width="535" height="18"/>
+                <textFieldExpression><![CDATA["Email: " + $P{emailEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <!-- DADOS DA FATURA -->
+            <staticText>
+                <reportElement x="0" y="120" width="555" height="20" style="SectionHeader"/>
+                <textElement/>
+                <text><![CDATA[DADOS DA FATURA]]></text>
+            </staticText>
+
+            <rectangle>
+                <reportElement x="0" y="145" width="555" height="200" forecolor="#BDC3C7"/>
+            </rectangle>
+
+            <textField>
+                <reportElement x="10" y="155" width="535" height="18"/>
+                <textFieldExpression><![CDATA["Código Integração: " + $P{codigoLancamentoIntegracao}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="173" width="535" height="18"/>
+                <textFieldExpression><![CDATA["Código Cliente: " + $P{codigoCliente}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="191" width="535" height="18"/>
+                <textFieldExpression><![CDATA["Data Vencimento: " + $P{dataVencimento}]]></textFieldExpression>
+            </textField>
+
+            <!-- VALOR DESTACADO -->
+            <textField pattern="R$ #,##0.00">
+                <reportElement x="10" y="215" width="535" height="25"/>
+                <textElement textAlignment="Right">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{valor}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="245" width="535" height="18"/>
+                <textFieldExpression><![CDATA["Categoria: " + $P{codigoCategoria}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="263" width="535" height="18"/>
+                <textFieldExpression><![CDATA["Data Previsão: " + $P{dataPrevisao}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="10" y="281" width="535" height="18"/>
+                <textFieldExpression><![CDATA["Conta Corrente: " + $P{idContaCorrente}]]></textFieldExpression>
+            </textField>
+
+            <!-- DESCRIÇÃO -->
+            <staticText>
+                <reportElement x="0" y="360" width="555" height="20" style="SectionHeader"/>
+                <textElement/>
+                <text><![CDATA[DESCRIÇÃO]]></text>
+            </staticText>
+
+            <rectangle>
+                <reportElement x="0" y="385" width="555" height="80" forecolor="#BDC3C7"/>
+            </rectangle>
+
+            <textField isStretchWithOverflow="true">
+                <reportElement x="10" y="395" width="535" height="60"/>
+                <textFieldExpression><![CDATA[$P{descricao}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>
