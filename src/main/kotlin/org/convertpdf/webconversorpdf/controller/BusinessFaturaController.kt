@@ -8,6 +8,7 @@ import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Controller
 import org.springframework.ui.Model
+import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -50,5 +51,13 @@ class BusinessFaturaController(
             .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=${mensagem.fatura.id}.pdf")
             .contentType(MediaType.APPLICATION_PDF)
             .body(pdfBytes)
+    }
+
+    @DeleteMapping("/remover/{id}")
+    @ResponseBody
+    fun removerFatura(@PathVariable id: String): ResponseEntity<Void> {
+        store.removerPorId(id)
+            ?: return ResponseEntity.notFound().build()
+        return ResponseEntity.notFound().build()
     }
 }
