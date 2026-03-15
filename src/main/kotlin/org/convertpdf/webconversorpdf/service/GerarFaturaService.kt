@@ -7,8 +7,8 @@ import org.springframework.stereotype.Service
 class GerarFaturaService(
     private val layoutFactory: LayoutFactory
 ) {
-    fun gerarFatura(dados: FaturaPdfDto, tipoLayout: String): ByteArray {
-        val layout = layoutFactory.gerarLayout(dados, tipoLayout)
+    fun gerarFatura(dados: FaturaPdfDto): ByteArray {
+        val layout = layoutFactory.gerarLayout(dados)
         return layout.buildLayout()
     }
 }

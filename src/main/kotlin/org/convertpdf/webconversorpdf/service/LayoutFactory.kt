@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service
 
 @Service
 class LayoutFactory {
-    fun gerarLayout(dados: FaturaPdfDto, layoutUsed: String) : ILayout {
-        return when (layoutUsed) {
+    fun gerarLayout(dados: FaturaPdfDto) : ILayout {
+        return when (dados.faturaDto.tipoCliente) {
            "default" -> LayoutDefaultService(dados)
             "clientea" -> LayoutClientAService(dados)
             "clienteb" -> LayoutClientBService(dados)

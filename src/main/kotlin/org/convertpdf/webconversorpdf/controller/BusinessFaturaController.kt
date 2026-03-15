@@ -44,7 +44,7 @@ class BusinessFaturaController(
             "Descrição exemplo"
         )
 
-        val pdfBytes = buildFaturaPdf.gerarFatura(adaptFatura, "clientea")
+        val pdfBytes = buildFaturaPdf.gerarFatura(adaptFatura)
 
         return ResponseEntity.ok()
             .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=${mensagem.fatura.id}.pdf")
