@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport
+        xmlns="http://jasperreports.sourceforge.net/jasperreports"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+        http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+        name="fatura_client_a"
+        pageWidth="595"
+        pageHeight="842"
+        columnWidth="555"
+        leftMargin="20"
+        rightMargin="20"
+        topMargin="20"
+        bottomMargin="20">
+
+    <!-- ================== STYLES ================== -->
+
+    <style name="TitleStyle"    fontSize="26" isBold="true" forecolor="#FFFFFF" hTextAlign="Center"/>
+    <style name="SectionHeader" fontSize="10" isBold="true" forecolor="#FFFFFF"/>
+    <style name="LabelStyle"    fontSize="9"  isBold="true" forecolor="#7F8C8D"/>
+    <style name="ValueStyle"    fontSize="11" forecolor="#2C3E50"/>
+    <style name="ValorStyle"    fontSize="32" isBold="true" forecolor="#FFFFFF"/>
+    <style name="TagStyle"      fontSize="9"  isBold="true" forecolor="#FFFFFF"/>
+
+    <!-- ================== PARAMETERS ================== -->
+
+    <parameter name="nomeEmpresa"                class="java.lang.String"/>
+    <parameter name="cnpjEmpresa"                class="java.lang.String"/>
+    <parameter name="emailEmpresa"               class="java.lang.String"/>
+    <parameter name="codigoLancamentoIntegracao" class="java.lang.String"/>
+    <parameter name="codigoCliente"              class="java.lang.Long"/>
+    <parameter name="dataVencimento"             class="java.lang.String"/>
+    <parameter name="valor"                      class="java.lang.Double"/>
+    <parameter name="codigoCategoria"            class="java.lang.String"/>
+    <parameter name="dataPrevisao"               class="java.lang.String"/>
+    <parameter name="idContaCorrente"            class="java.lang.Long"/>
+    <parameter name="descricao"                  class="java.lang.String"/>
+
+    <!-- ================== TITLE ================== -->
+
+    <title>
+        <band height="160">
+
+            <!-- Fundo header principal -->
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="110" backcolor="#1ABC9C" mode="Opaque" forecolor="#1ABC9C"/>
+            </rectangle>
+
+            <!-- Faixa inferior do header -->
+            <rectangle>
+                <reportElement x="0" y="110" width="555" height="50" backcolor="#148F77" mode="Opaque" forecolor="#148F77"/>
+            </rectangle>
+
+            <!-- Label FATURA centralizado -->
+            <staticText>
+                <reportElement x="0" y="18" width="555" height="40" style="TitleStyle"/>
+                <text><![CDATA[FATURA]]></text>
+            </staticText>
+
+            <!-- Nome da empresa centralizado -->
+            <textField>
+                <reportElement x="0" y="60" width="555" height="20" forecolor="#D5F5E3"/>
+                <textElement textAlignment="Center">
+                    <font size="11"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{nomeEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <!-- CNPJ e email na faixa inferior -->
+            <textField>
+                <reportElement x="20" y="120" width="515" height="18" forecolor="#A9DFBF"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["CNPJ: " + $P{cnpjEmpresa} + "   ·   " + $P{emailEmpresa}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </title>
+
+    <!-- ================== DETAIL ================== -->
+
+    <detail>
+        <band height="600">
+
+            <!-- ========== BLOCO VALOR ========== -->
+            <rectangle>
+                <reportElement x="0" y="10" width="555" height="100" backcolor="#1ABC9C" mode="Opaque" forecolor="#1ABC9C"/>
+            </rectangle>
+
+            <!-- Label valor a pagar -->
+            <staticText>
+                <reportElement x="20" y="20" width="200" height="14" style="SectionHeader"/>
+                <text><![CDATA[VALOR A PAGAR]]></text>
+            </staticText>
+
+            <!-- Valor grande -->
+            <textField pattern="R$ #,##0.00">
+                <reportElement x="20" y="36" width="300" height="50" style="ValorStyle"/>
+                <textFieldExpression><![CDATA[$P{valor}]]></textFieldExpression>
+            </textField>
+
+            <!-- Label vencimento -->
+            <staticText>
+                <reportElement x="380" y="32" width="155" height="14" style="SectionHeader"/>
+                <textElement textAlignment="Right"/>
+                <text><![CDATA[VENCIMENTO]]></text>
+            </staticText>
+
+            <!-- Data vencimento -->
+            <textField>
+                <reportElement x="380" y="50" width="155" height="24" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right">
+                    <font size="14" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{dataVencimento}]]></textFieldExpression>
+            </textField>
+
+            <!-- ========== SEÇÃO DADOS DA FATURA ========== -->
+
+            <!-- Tag verde lateral -->
+            <rectangle>
+                <reportElement x="0" y="125" width="4" height="16" backcolor="#1ABC9C" mode="Opaque" forecolor="#1ABC9C"/>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="12" y="125" width="200" height="16" forecolor="#1ABC9C"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[DADOS DA FATURA]]></text>
+            </staticText>
+
+            <!-- Linha separadora -->
+            <line>
+                <reportElement x="0" y="145" width="555" height="1" forecolor="#D5D8DC"/>
+            </line>
+
+            <!-- Grid 2 colunas -->
+
+            <!-- Col esquerda -->
+            <staticText>
+                <reportElement x="0" y="155" width="250" height="12" style="LabelStyle"/>
+                <text><![CDATA[CÓDIGO DE INTEGRAÇÃO]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="169" width="250" height="18" style="ValueStyle"/>
+                <textFieldExpression><![CDATA[$P{codigoLancamentoIntegracao}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="197" width="250" height="12" style="LabelStyle"/>
+                <text><![CDATA[CÓDIGO DO CLIENTE]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="211" width="250" height="18" style="ValueStyle"/>
+                <textFieldExpression><![CDATA[$P{codigoCliente}.toString()]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="239" width="250" height="12" style="LabelStyle"/>
+                <text><![CDATA[CATEGORIA]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="253" width="250" height="18" style="ValueStyle"/>
+                <textFieldExpression><![CDATA[$P{codigoCategoria}]]></textFieldExpression>
+            </textField>
+
+            <!-- Col direita -->
+            <staticText>
+                <reportElement x="300" y="155" width="255" height="12" style="LabelStyle"/>
+                <text><![CDATA[DATA DE PREVISÃO]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="300" y="169" width="255" height="18" style="ValueStyle"/>
+                <textFieldExpression><![CDATA[$P{dataPrevisao}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="300" y="197" width="255" height="12" style="LabelStyle"/>
+                <text><![CDATA[CONTA CORRENTE]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="300" y="211" width="255" height="18" style="ValueStyle"/>
+                <textFieldExpression><![CDATA[$P{idContaCorrente}.toString()]]></textFieldExpression>
+            </textField>
+
+            <!-- ========== SEÇÃO DADOS DA EMPRESA ========== -->
+
+            <line>
+                <reportElement x="0" y="285" width="555" height="1" forecolor="#D5D8DC"/>
+            </line>
+
+            <!-- Tag verde lateral -->
+            <rectangle>
+                <reportElement x="0" y="295" width="4" height="16" backcolor="#1ABC9C" mode="Opaque" forecolor="#1ABC9C"/>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="12" y="295" width="200" height="16" forecolor="#1ABC9C"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[DADOS DA EMPRESA]]></text>
+            </staticText>
+
+            <line>
+                <reportElement x="0" y="315" width="555" height="1" forecolor="#D5D8DC"/>
+            </line>
+
+            <staticText>
+                <reportElement x="0" y="325" width="150" height="12" style="LabelStyle"/>
+                <text><![CDATA[RAZÃO SOCIAL]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="339" width="250" height="18" style="ValueStyle"/>
+                <textFieldExpression><![CDATA[$P{nomeEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="300" y="325" width="150" height="12" style="LabelStyle"/>
+                <text><![CDATA[CNPJ]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="300" y="339" width="255" height="18" style="ValueStyle"/>
+                <textFieldExpression><![CDATA[$P{cnpjEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="367" width="150" height="12" style="LabelStyle"/>
+                <text><![CDATA[EMAIL]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="381" width="400" height="18" style="ValueStyle"/>
+                <textFieldExpression><![CDATA[$P{emailEmpresa}]]></textFieldExpression>
+            </textField>
+
+            <!-- ========== SEÇÃO DESCRIÇÃO ========== -->
+
+            <line>
+                <reportElement x="0" y="415" width="555" height="1" forecolor="#D5D8DC"/>
+            </line>
+
+            <!-- Tag verde lateral -->
+            <rectangle>
+                <reportElement x="0" y="425" width="4" height="16" backcolor="#1ABC9C" mode="Opaque" forecolor="#1ABC9C"/>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="12" y="425" width="200" height="16" forecolor="#1ABC9C"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[DESCRIÇÃO]]></text>
+            </staticText>
+
+            <line>
+                <reportElement x="0" y="445" width="555" height="1" forecolor="#D5D8DC"/>
+            </line>
+
+            <textField isStretchWithOverflow="true">
+                <reportElement x="0" y="455" width="555" height="80" style="ValueStyle"/>
+                <textFieldExpression><![CDATA[$P{descricao}]]></textFieldExpression>
+            </textField>
+
+            <!-- ========== RODAPÉ ========== -->
+
+            <line>
+                <reportElement x="0" y="550" width="555" height="1" forecolor="#D5D8DC"/>
+            </line>
+
+            <!-- Faixa verde rodapé -->
+            <rectangle>
+                <reportElement x="0" y="560" width="555" height="30" backcolor="#1ABC9C" mode="Opaque" forecolor="#1ABC9C"/>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="0" y="568" width="555" height="14" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <text><![CDATA[Documento gerado automaticamente — não requer assinatura.]]></text>
+            </staticText>
+
+        </band>
+    </detail>
+
+</jasperReport>
